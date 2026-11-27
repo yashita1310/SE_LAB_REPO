@@ -1,0 +1,1115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>sd</groupId>
+  <artifactId>java-exam-practice</artifactId>
+  <version>0.0.1-SNAPSHOT</version>
+
+  <name>java-exam-practice</name>
+  <!-- FIX ME change it to the project's website -->
+  <url>http://www.example.com</url>
+
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <maven.compiler.release>17</maven.compiler.release>
+  </properties>
+
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>org.junit</groupId>
+        <artifactId>junit-bom</artifactId>
+        <version>5.11.0</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter-api</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <!-- Optionally: parameterized tests support -->
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter-params</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <pluginManagement><!-- lock down plugins versions to avoid using Maven defaults (may be moved to parent pom) -->
+      <plugins>
+        <!-- clean lifecycle, see https://maven.apache.org/ref/current/maven-core/lifecycles.html#clean_Lifecycle -->
+        <plugin>
+          <artifactId>maven-clean-plugin</artifactId>
+          <version>3.4.0</version>
+        </plugin>
+        <!-- default lifecycle, jar packaging: see https://maven.apache.org/ref/current/maven-core/default-bindings.html#Plugin_bindings_for_jar_packaging -->
+        <plugin>
+          <artifactId>maven-resources-plugin</artifactId>
+          <version>3.3.1</version>
+        </plugin>
+        <plugin>
+          <artifactId>maven-compiler-plugin</artifactId>
+          <version>3.13.0</version>
+        </plugin>
+        <plugin>
+          <artifactId>maven-surefire-plugin</artifactId>
+          <version>3.3.0</version>
+        </plugin>
+        <plugin>
+          <artifactId>maven-jar-plugin</artifactId>
+          <version>3.4.2</version>
+        </plugin>
+        <plugin>
+          <artifactId>maven-install-plugin</artifactId>
+          <version>3.1.2</version>
+        </plugin>
+        <plugin>
+          <artifactId>maven-deploy-plugin</artifactId>
+          <version>3.1.2</version>
+        </plugin>
+        <!-- site lifecycle, see https://maven.apache.org/ref/current/maven-core/lifecycles.html#site_Lifecycle -->
+        <plugin>
+          <artifactId>maven-site-plugin</artifactId>
+          <version>3.12.1</version>
+        </plugin>
+        <plugin>
+          <artifactId>maven-project-info-reports-plugin</artifactId>
+          <version>3.6.1</version>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+  </build>
+</project>
+
+<!-- 
+
+### **Git Commands**
+git --version	
+git help	
+git config --global user.name "Name"	
+git config --global user.email "email"	
+git config --list	
+git init	
+git status
+git add .
+git commit -m "Initial commit"
+git log --oneline	
+git clone URL	
+git ls-files	
+git show
+git remote	List remote names
+git remote -v	View remote URLs
+git remote add origin URL	Add remote repository
+git remote remove origin	Remove remote
+git push origin main
+git pull origin main
+git fetch origin
+git branch
+git checkout -b branchname
+git checkout branchname
+-->merge conflict
+echo "Welcome to Git" > file.txt
+git add .
+git commit -m "Initial commit"
+git branch feature
+echo "Main branch content" > file.txt
+git add .
+git commit -m "Updated file in main"
+git switch feature
+echo "Feature branch content" > file.txt
+git add .
+git commit -m "Updated file in feature"
+git switch main
+git merge feature
+git status
+go check file
+remove merge conflict
+git add filename
+git commit -m "Resolved merge conflict"
+-->git diff
+git status
+git diff
+git add .
+git diff --staged
+git diff	Show unstaged changes
+git diff --staged	Show staged changes
+git diff commit1 commit2	Compare commits
+git diff filename	Compare a particular file
+-->rebase
+git switch feature
+git rebase main	Rebase current branch onto main
+git rebase branchname	Rebase onto specified branch
+git reflog	View reference history
+git reset filename	Unstage a file
+git revert HEAD	Revert latest commit
+git revert commitID	Revert specific commit use git log --oneline for ids
+git stash	Save current changes
+git stash list	List stashes
+git format-patch -1 HEAD
+git am 0001-Added-new-feature.patch
+git log --oneline
+git status
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+### **Nagios Commands**
+
+```
+docker pull jasonrivers/nagios:latest
+docker run --name nagiosdemo -p 8888:80 jasonrivers/nagios:latest
+```
+
+Open:
+
+`http://localhost:8888`
+
+Login credentials from your lab manual:
+
+```
+Username: nagiosadmin
+Password: nagios
+```
+
+### **What to check**
+
+| Dashboard section | Purpose              |
+| ----------------- | -------------------- |
+| Hosts             | Monitored computers  |
+| Services          | Monitored checks     |
+| Current Load      | CPU/system load      |
+| PING              | Network reachability |
+| HTTP              | Web server response  |
+| Root Partition    | Disk usage           |
+| Total Processes   | Process count        |
+
+### **Nagios status meanings**
+
+| Status   | Meaning                    |
+| -------- | -------------------------- |
+| OK       | Working normally           |
+| WARNING  | Possible problem           |
+| CRITICAL | Serious problem            |
+| UNKNOWN  | Unable to determine status |
+| UP/DOWN  | Host availability          |
+
+**Remember:** A host can be UP while an individual service shows WARNING or CRITICAL.
+
+### **Cleanup**
+
+```
+docker stop nagiosdemo
+docker rm nagiosdemo
+docker rmi jasonrivers/nagios:latest
+```
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+## **Experiment 1 — Docker: Single Container**
+
+
+```
+docker --version
+docker info
+docker images
+docker ps
+docker ps -a
+```
+
+### **Example Dockerfile — Nginx website**
+
+Create `index.html`, then create `Dockerfile`:
+
+```
+FROM nginx:alpine
+COPY index.html /usr/share/nginx/html/index.html
+EXPOSE 80
+```
+
+Build and run:
+
+```
+docker build -t myapp .
+docker run -d --name mycontainer -p 8080:80 myapp
+docker ps
+docker logs mycontainer
+```
+
+Open `http://localhost:8080`.
+
+### **Important commands**
+
+| Command                          | Purpose                  |
+| -------------------------------- | ------------------------ |
+| `docker pull nginx`              | Download image           |
+| `docker build -t myapp .`        | Build image              |
+| `docker run -d -p 8080:80 myapp` | Run container            |
+| `docker ps`                      | Running containers       |
+| `docker ps -a`                   | All containers           |
+| `docker images`                  | List images              |
+| `docker logs NAME`               | View logs                |
+| `docker exec -it NAME sh`        | Enter container          |
+| `docker stop NAME`               | Stop                     |
+| `docker start NAME`              | Start again              |
+| `docker rm NAME`                 | Delete stopped container |
+| `docker rmi IMAGE`               | Delete image             |
+
+**Remember:** `-d` = detached/background, `-p HOST:CONTAINER` = port mapping, `-t` = image tag, `.` = current directory.
+
+## **Experiment 2 — Docker: Multi-Container Using Compose**
+
+**Aim:** Run multiple connected services together, such as a web application and database.
+
+**Process:** Create application → Create Dockerfiles if needed → Write `compose.yaml` → Start services → Test.
+
+### **Example&#x20;**`compose.yaml`
+
+```
+services:
+  web:
+    image: nginx:alpine
+    ports:
+      - "8080:80"
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:alpine
+```
+
+This starts **two containers**: Nginx and Redis. It demonstrates multi-container orchestration, although this particular Nginx image doesn't actually communicate with Redis.
+
+### **Commands**
+
+```
+docker compose up -d
+docker compose ps
+docker compose logs
+docker compose logs web
+docker compose down
+```
+
+If building from a Dockerfile:
+
+```
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+```
+
+```
+docker compose up --build -d
+```
+
+**Remember:**
+
+- `services` = containers to run
+- `image` = existing image
+- `build` = build from Dockerfile
+- `ports` = port mapping
+- `depends_on` = startup dependency ordering
+- `volumes` = persistent/shared storage
+- `environment` = environment variables
+
+**Viva:** Dockerfile builds **one image**; Docker Compose manages **multiple services**.
+
+## **Experiment 3 — Docker Hub + Redis + Custom Dockerfile**
+
+This is specifically in your **Week 7 manual**.&#x20;
+
+24BD1A663D-week7.docx
+
+
+
+**Process:** Pull Redis → Run container → Execute Redis commands → Stop/start → Create custom image → Push to Docker Hub.
+
+### **Redis commands**
+
+```
+docker pull redis
+docker run --name my-redis -d redis
+docker ps
+docker exec -it my-redis redis-cli
+```
+
+Inside Redis CLI:
+
+```
+SET name "Alice"
+GET name
+exit
+```
+
+Expected output of `GET name`: `"Alice"`.
+
+Stop and restart:
+
+```
+docker stop my-redis
+docker start my-redis
+docker rm -f my-redis
+```
+
+### **Redis Dockerfile**
+
+```
+FROM redis:latest
+CMD ["redis-server"]
+```
+
+```
+docker build -t redisnew .
+docker run --name myredisnew -d redisnew
+```
+
+### **Push image to Docker Hub**
+
+```
+docker login
+docker tag redisnew USERNAME/redisnew:latest
+docker push USERNAME/redisnew:latest
+docker pull USERNAME/redisnew:latest
+docker logout
+```
+
+Another method in your manual:
+
+```
+docker commit CONTAINER_ID USERNAME/redis1
+docker push USERNAME/redis1
+```
+
+`docker commit` creates an image from a container's current filesystem changes.
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Maven-java
+Open Eclipse.
+Click File → New → Maven Project.
+Tick Create a simple project (skip archetype selection).
+Click Next
+Enter:
+Field	              Value
+Group Id	        com.example
+Artifact Id	     OnlineBoutique
+Version	          1.0-SNAPSHOT
+Packaging	           jar
+Click Finish.
+Expand the project.
+Right-click src/main/java.
+Select New → Package.
+Package name: com.example.
+Right-click the package → New → Class.
+Class name: App.
+Tick public static void main(String[] args).
+Click Finish.
+Write:
+package com.example;
+public class App {
+    public static void main(String[] args) {
+        System.out.println("Welcome to Online Boutique Store");
+    }
+}
+Right-click project → Run As → Maven build...
+In Goals, enter:
+clean compile
+Click Run.
+replace with test/package 
+Right-click App.java → Run As → Java Application.
+
+Maven-Web
+Click File → New → Maven Project.
+Tick Create a simple project (skip archetype selection).
+Click Next.
+Enter:
+Field	              Value
+Group Id	        com.example
+Artifact Id	     OnlineBoutique
+Version	          1.0-SNAPSHOT
+Packaging	           war
+Click Finish.
+Open pom.xml and use:
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.example</groupId>
+    <artifactId>OnlineBoutiqueWeb</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <packaging>war</packaging>
+
+    <properties>
+        <maven.compiler.source>8</maven.compiler.source>
+        <maven.compiler.target>8</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+</project>
+Right-click project → Maven → Update Project → OK.
+If src/main/webapp is not present:
+1. Right-click src/main.
+2. Select New → Folder.
+3. Enter webapp.
+4. Click Finish.
+1. Right-click webapp.
+2. Select New → JSP File.
+3. Name it index.jsp.
+4. Click Finish.
+Write:
+<html>
+<head>
+    <title>Online Boutique Store</title>
+</head>
+<body>
+    <h1>Welcome to Online Boutique Store</h1>
+    <p>Welcome to our shopping website!</p>
+</body>
+</html>
+Right-click project → Run As → Maven build...
+
+Enter these goals one by one:
+clean
+compile
+test
+package
+clean package
+Deploy Maven Web Project on Tomcat
+Step 1: Configure Tomcat in Eclipse
+1. Open Window → Show View → Servers.
+2. Click the link to create a new server.
+3. Select Apache → Tomcat v9.0 Server.
+4. Click Next.
+5. Browse and select your Tomcat installation directory.
+6. Select your installed JDK.
+7. Click Finish.
+Step 2: Add project to Tomcat
+1. Right-click the Tomcat server.
+2. Select Add and Remove.
+3. Select OnlineBoutiqueWeb.
+4. Click Add.
+5. Click Finish.
+Step 3: Start Tomcat
+Right-click Tomcat server → Start.
+Step 4: Run application
+Right-click project → Run As → Run on Server.
+
+Open browser: http://localhost:8080/OnlineBoutiqueWeb/
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+## **Experiment 4 — Jenkins Freestyle: Maven Java + Maven Web**
+### **Maven Java — Week 9**
+1. Open `http://localhost:8080`.
+2. **New Item → Freestyle project**, name `MavenJava_Build`.
+3. Under **Source Code Management → Git**, enter repository URL and branch `*/main` (or the repository's actual branch).
+4. Under **Build Steps → Invoke top-level Maven targets**, select configured Maven installation and enter `clean`.
+5. Add another Maven build step with goal `install`.
+6. Under **Post-build Actions**, archive artifacts and configure **Build other projects → MavenJava_Test**.
+7. Save → **Build Now**.
+
+Create a second Freestyle job named `MavenJava_Test`, configure artifact copying from `MavenJava_Build`, and add Maven goal `test`.
+The manual also creates a **Build Pipeline View** connecting the Build and Test jobs.&#x20;
+
+### **Maven Web**
+
+Same procedure, but select the Maven Web repository. The usual package output is a `.war` file rather than a `.jar`, depending on the project's `pom.xml`.
+
+### **Maven commands to memorize**
+
+| Command                  | Meaning                                                  |
+| ------------------------ | -------------------------------------------------------- |
+| `mvn clean`              | Deletes old build output                                 |
+| `mvn compile`            | Compiles source code                                     |
+| `mvn test`               | Runs tests                                               |
+| `mvn package`            | Creates JAR/WAR                                          |
+| `mvn install`            | Builds and installs artifact into local Maven repository |
+| `mvn clean install`      | Clean + build + test + install                           |
+| `mvn -f pom.xml package` | Build using specified POM                                |
+
+**Important:** Maven `install` includes earlier lifecycle phases such as testing and packaging. You don't always need to invoke every goal separately.
+
+**Expected:** Jenkins build status **SUCCESS**, green check, and generated files inside `target/`.
+
+
+## **Experiment 5 — Jenkins Pipeline Script**
+
+
+### **A. Simplest pipeline — Hello World**
+
+```
+pipeline {
+    agent any
+
+    stages {
+        stage('Hello 1') {
+            steps {
+                echo 'Hello World'
+            }
+        }
+
+        stage('Hello 3') {
+            steps {
+                echo 'Hello 3'
+            }
+        }
+    }
+}
+```
+
+**Output:** Both stages complete successfully.
+
+### **B. Maven build pipeline — Linux**
+
+This is adapted to your actual GitHub Java project.
+
+```
+pipeline {
+    agent any
+
+    tools {
+        maven 'MAVEN_HOME'
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                git branch: 'main',
+                    url: 'https://github.com/ShreeyanthD/docker-javaproject.git'
+            }
+        }
+
+        stage('Clean') {
+            steps {
+                sh 'mvn clean'
+            }
+        }
+
+        stage('Install') {
+            steps {
+                sh 'mvn install'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                sh 'mvn test'
+            }
+        }
+
+        stage('Package') {
+            steps {
+                sh 'mvn package'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'BUILD SUCCESSFUL'
+        }
+        failure {
+            echo 'BUILD FAILED'
+        }
+        always {
+            echo 'Pipeline completed'
+        }
+    }
+}
+```
+
+**Important:** `MAVEN_HOME` must match the Maven tool name configured under **Manage Jenkins → Tools**.
+
+### **C. Actual Scripted Pipeline syntax**
+
+```
+node {
+    stage('Checkout') {
+        git branch: 'main',
+            url: 'https://github.com/ShreeyanthD/docker-javaproject.git'
+    }
+
+    stage('Build') {
+        sh 'mvn clean package'
+    }
+
+    stage('Test') {
+        sh 'mvn test'
+    }
+}
+```
+
+**Difference:**
+
+- Declarative: `pipeline { agent any; stages { ... } }`
+- Scripted: `node { stage(...) { ... } }`
+
+### **Windows vs Linux Jenkins**
+
+| Windows Jenkins     | Linux Jenkins      |
+| ------------------- | ------------------ |
+| `bat 'mvn clean'`   | `sh 'mvn clean'`   |
+| `bat 'mvn test'`    | `sh 'mvn test'`    |
+| `bat 'mvn package'` | `sh 'mvn package'` |
+
+This depends on the **Jenkins agent operating system**, not merely the browser's OS.
+
+### **Build triggers**
+
+Go to **Job → Configure → Build Triggers**.
+
+| Trigger                    | Meaning                           |
+| -------------------------- | --------------------------------- |
+| Build periodically         | Runs on schedule                  |
+| Poll SCM                   | Jenkins checks Git for changes    |
+| GitHub hook trigger        | GitHub notifies Jenkins of pushes |
+| Build after other projects | Starts after another job finishes |
+
+Common Jenkins cron:
+
+```
+H/5 * * * *     Every ~5 minutes
+H * * * *       Once each hour
+H 18 * * *      Once daily during 6 PM hour
+```
+
+For an exact 6:00 PM schedule, use `0 18 * * *`.
+
+## **Experiment 6 — Jenkins + GitHub Webhooks**
+
+**Aim:** Automatically trigger Jenkins whenever code is pushed to GitHub.
+
+**Process:** Jenkins running → ngrok tunnel → GitHub webhook → Enable Jenkins trigger → Git push → Automatic build.
+
+### **Step 1 — Start Jenkins**
+
+Open:
+
+`http://localhost:8080`
+
+### **Step 2 — Expose Jenkins through ngrok**
+
+```
+ngrok config add-authtoken YOUR_TOKEN
+ngrok http 8080
+```
+
+You'll get a public HTTPS URL, for example:
+
+`https://example.ngrok-free.app`
+
+### **Step 3 — GitHub configuration**
+
+GitHub repository → **Settings → Webhooks → Add webhook**.
+
+| Field        | Value                                    |
+| ------------ | ---------------------------------------- |
+| Payload URL  | `https://YOUR-NGROK-URL/github-webhook/` |
+| Content type | `application/json`                       |
+| Events       | Just the push event                      |
+| Active       | Enabled                                  |
+
+**Don't forget the trailing&#x20;**`/github-webhook/`**!**
+
+### **Step 4 — Jenkins configuration**
+
+Open your Freestyle or Pipeline job → **Configure → Build Triggers** → enable:
+
+**GitHub hook trigger for GITScm polling**
+
+Save.
+
+### **Step 5 — Test with Git**
+
+```
+git add .
+git commit -m "Testing webhook"
+git push origin main
+```
+
+Expected: GitHub sends a webhook → ngrok forwards it → Jenkins starts a build automatically.
+
+Check **GitHub → Webhooks → Recent Deliveries** for successful delivery, and Jenkins **Build History** for the triggered build.&#x20;
+
+24BD1A663D-week11.docx
+
+
+
+### **Common webhook failures**
+
+| Problem                        | Fix                                                        |
+| ------------------------------ | ---------------------------------------------------------- |
+| GitHub cannot access localhost | Use ngrok                                                  |
+| Webhook returns 404            | Check `/github-webhook/`                                   |
+| Webhook succeeds but no build  | Enable Jenkins GitHub trigger and verify SCM configuration |
+| ngrok URL changed              | Update GitHub Payload URL                                  |
+| Jenkins doesn't respond        | Check Jenkins server and port                              |
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+## **Experiment 7 — Kubernetes Using Minikube**
+
+### **Step 1 — Start Minikube**
+
+```
+minikube start --driver=docker
+minikube status
+kubectl get nodes
+```
+
+On Windows, Docker Desktop must be running when using the Docker driver.
+
+### **Step 2 — Create Deployment**
+
+```
+kubectl create deployment mynginx --image=nginx
+kubectl get deployments
+kubectl get pods
+```
+
+### **Step 3 — Expose as Service**
+
+```
+kubectl expose deployment mynginx --type=NodePort --port=80 --target-port=80
+kubectl get services
+```
+
+### **Step 4 — Access Nginx**
+
+```
+kubectl port-forward svc/mynginx 8084:80
+```
+
+Open `http://localhost:8084`.
+
+**Expected:** Welcome to nginx!
+
+Keep the port-forward terminal running while accessing the website.
+
+### **Step 5 — Scale Pods**
+
+```
+kubectl scale deployment mynginx --replicas=4
+kubectl get pods
+```
+
+Expected: **4 running Pods**.
+
+### **Step 6 — Self-healing**
+
+```
+kubectl delete pod POD_NAME
+kubectl get pods
+```
+
+Kubernetes automatically creates a replacement Pod to maintain the desired replica count.
+
+### **All important Kubernetes commands**
+
+| Command                             | Purpose                   |
+| ----------------------------------- | ------------------------- |
+| `kubectl get pods`                  | List Pods                 |
+| `kubectl get deployments`           | List Deployments          |
+| `kubectl get services`              | List Services             |
+| `kubectl get replicasets`           | List ReplicaSets          |
+| `kubectl get nodes`                 | List Nodes                |
+| `kubectl get all`                   | Common resources          |
+| `kubectl describe pod POD_NAME`     | Pod details/events        |
+| `kubectl logs POD_NAME`             | Container logs            |
+| `kubectl delete pod POD_NAME`       | Delete Pod                |
+| `kubectl delete deployment mynginx` | Delete Deployment         |
+| `kubectl delete service mynginx`    | Delete Service            |
+| `minikube dashboard`                | Open Kubernetes dashboard |
+| `minikube stop`                     | Stop local cluster        |
+| `minikube delete`                   | Delete local cluster      |
+
+### **Kubernetes YAML — Deployment**
+
+If the examiner asks you to create a YAML file instead of using commands:
+
+```
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mynginx
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+        - name: nginx
+          image: nginx
+          ports:
+            - containerPort: 80
+```
+
+Save as `deployment.yaml`.
+
+```
+kubectl apply -f deployment.yaml
+kubectl get pods
+kubectl delete -f deployment.yaml
+```
+
+This YAML is an additional exam-ready example; your Week 12 manual primarily uses `kubectl` commands.&#x20;
+
+24BD1A663D-week12.docx
+
+
+
+### **Kubernetes concepts**
+
+| Term       | Meaning                                 |
+| ---------- | --------------------------------------- |
+| Pod        | Smallest deployable unit                |
+| Deployment | Manages desired Pods                    |
+| ReplicaSet | Maintains Pod replicas                  |
+| Service    | Stable network access                   |
+| Node       | Machine running Pods                    |
+| Cluster    | Group of Nodes                          |
+| Minikube   | Local Kubernetes cluster                |
+| kubectl    | Command-line tool to control Kubernetes |
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+## **Experiment 9 — AWS EC2 Cloud Deployment**
+
+**Aim:** Create an Ubuntu virtual machine in AWS, deploy an application, and access it publicly.
+
+**Process:** Launch EC2 → Download key → SSH → Install Docker/Git → Clone project → Build image → Run container → Open public IP.
+
+### **Step 1 — AWS Console**
+
+For your AWS Academy account:
+
+**Canvas → Learner Lab → Start Lab → AWS → EC2 → Launch instance**
+
+| Setting       | Value                          |
+| ------------- | ------------------------------ |
+| Name          | `SE-Lab-Ubuntu`                |
+| AMI           | Ubuntu Server                  |
+| Instance type | Permitted micro instance       |
+| Key pair      | RSA, `.pem`                    |
+| SSH           | TCP 22, your public IPv4 `/32` |
+| HTTP          | TCP 80                         |
+| Storage       | 8 GiB or required minimum      |
+
+**Remember your actual troubleshooting:** Your SSH rule initially allowed only IPv6, while you were connecting to the instance's IPv4 address. Fixing the inbound SSH rule resolved the timeout.
+
+### **Step 2 — Connect through SSH**
+
+Linux:
+
+```
+cd ~/Downloads
+chmod 400 se-lab-key.pem
+ssh -i se-lab-key.pem ubuntu@PUBLIC_IP
+```
+
+Windows PowerShell:
+
+```
+ssh -i "C:\Users\Student\Downloads\se-lab-key.pem" ubuntu@PUBLIC_IP
+```
+
+### **Step 3 — Install software inside EC2**
+
+```
+sudo apt update
+sudo apt install -y docker.io git nano
+docker --version
+git --version
+```
+
+### **Step 4 — Clone your project**
+
+```
+git clone https://github.com/ShreeyanthD/docker-javaproject.git
+cd docker-javaproject
+```
+
+### **Step 5 — Your working Maven Java Dockerfile**
+
+This is the one you successfully built on EC2:
+
+```
+FROM maven:3.9-eclipse-temurin-17 AS build
+WORKDIR /app
+COPY . .
+RUN mvn clean package -DskipTests
+
+FROM eclipse-temurin:17-jre
+WORKDIR /app
+COPY --from=build /app/target/java-exam-practice-0.0.1-SNAPSHOT.jar app.jar
+CMD ["java", "-cp", "app.jar", "shreeyanthd.java_exam_practice.App"]
+```
+
+### **Step 6 — Build and run**
+
+```
+sudo docker build -t java-aws-demo .
+sudo docker run --name java-demo java-aws-demo
+```
+
+Expected:
+
+```
+Hello I am shreeyanth!
+```
+
+### **Step 7 — Deploy a public website**
+
+You also successfully tested Nginx:
+
+```
+echo '<h1>Hello from my AWS EC2 Server!</h1>' > index.html
+```
+
+```
+sudo docker run -d --name aws-website -p 80:80 \
+  -v "$PWD/index.html:/usr/share/nginx/html/index.html:ro" \
+  nginx:alpine
+```
+
+Open:
+
+```
+http://PUBLIC_IP
+```
+
+Expected: **Hello from my AWS EC2 Server!**
+
+### **If the examiner gives a Maven WAR web application**
+
+Your Week 13 manual uses a Docker image with host port 6060 mapped to container port 8080.&#x20;
+
+24BD1A663D-week13.docx
+
+
+
+Example Dockerfile for a Java 17 Maven web application compatible with Tomcat 10:
+
+```
+FROM maven:3.9-eclipse-temurin-17 AS build
+WORKDIR /app
+COPY . .
+RUN mvn clean package -DskipTests
+
+FROM tomcat:10.1-jdk17
+COPY --from=build /app/target/*.war /usr/local/tomcat/webapps/ROOT.war
+EXPOSE 8080
+```
+
+For older `javax.servlet` applications, use a compatible Tomcat version such as Tomcat 9.
+
+Build and run:
+
+```
+sudo docker build -t webapp .
+sudo docker run -d --name app-demo -p 6060:8080 webapp
+```
+
+Allow **Custom TCP 6060** in the EC2 security group, then open:
+
+```
+http://PUBLIC_IP:6060
+```
+
+### **AWS troubleshooting**
+
+| Problem                  | Check                                                   |
+| ------------------------ | ------------------------------------------------------- |
+| SSH timed out            | Port 22, correct IPv4 source, public IP, subnet routing |
+| Permission denied        | `.pem` key and Ubuntu username                          |
+| Website not opening      | Security group port, container status, port mapping     |
+| Docker permission denied | Use `sudo docker`                                       |
+| Browser shows 404        | WAR filename/context path or app routes                 |
+| Build failed             | Dockerfile, Maven errors, Java version                  |
+
+### **AWS cleanup**
+
+**EC2 → Instances → Select instance → Instance state → Terminate (delete)**
+
+Then **Canvas → End Lab**.
+
+## **Final 2-minute memory sheet**
+
+**Docker**
+
+&#x20;Copy
+
+```
+docker build -t myapp .
+docker run -d -p 8080:80 myapp
+docker ps
+```
+
+**Docker Compose**
+
+```
+docker compose up -d
+docker compose ps
+docker compose down
+```
+
+**Jenkins**
+
+```
+Git → Maven clean → install → test → package
+```
+
+**Webhook**
+
+```
+GitHub push → ngrok → Jenkins webhook → Build
+```
+
+**Kubernetes**
+
+```
+minikube start --driver=docker
+kubectl create deployment mynginx --image=nginx
+kubectl expose deployment mynginx --type=NodePort --port=80
+kubectl scale deployment mynginx --replicas=4
+kubectl get pods
+```
+
+**Nagios**
+
+```
+docker run --name nagiosdemo -p 8888:80 jasonrivers/nagios:latest
+```
+
+**AWS**
+
+```
+EC2 → SSH → Git Clone → Docker Build → Docker Run → Public IP
+```
+
+### **Five mistakes to avoid in the exam**
+
+1. Forgetting the `.` in `docker build -t myapp .`
+2. Reversing host/container ports in `-p 8080:80`.
+3. Using `sh` in a Windows Jenkins agent instead of `bat`.
+4. Forgetting `/github-webhook/` in the GitHub webhook URL.
+5. Forgetting to allow the application's port in the AWS EC2 security group.
+
+**You've actually performed all six announced major topics, bro.** The commands above are your final reference. Focus especially on the Jenkins pipeline script, Dockerfile syntax, Docker Compose YAML, and Kubernetes commands. Those are the easiest places to lose marks through small syntax mistakes.
+
+Good luck with your practical! 🔥
+-->
